@@ -44,7 +44,7 @@ modules:
   admin_bar:
     prompt: 'Install Alt Admin Bar, a toolbar on the front end for signed-in super users?'
     dependencies:
-      alt-design/alt-admin-bar: ^2.0
+      alt-design/alt-admin-bar: ^2.0.1
   google_2fa:
     prompt: 'Install Alt Google 2FA, for two-factor sign in to the control panel?'
     dependencies:
