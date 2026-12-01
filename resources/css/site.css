@@ -28,7 +28,7 @@ body:has(div.preventScroll){
 }
 
 html {
-    scroll-padding-top: var(--navbar-height)
+    scroll-padding-top: calc(var(--navbar-height) + var(--admin-bar-height, 0px))
 }
 
 .h-screen-adj{

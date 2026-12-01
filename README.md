@@ -243,6 +243,8 @@ The addons with a control panel page are grouped under **Alt Tools** in the nav.
 
 So is `{{ alt_admin_bar }}`, which renders nothing when the addon is not installed. It sits inside `{{ nocache }}` so a cached page never carries the bar to visitors, and inside `{{ if page:collection }}` because the bar expects an entry and errors on pages that are not one, such as the 404 page.
 
+The bar is fixed to the top of the window, so `js/parts/admin-bar.js` sets `--admin-bar-height` to its height and the fixed header and mobile menu use it as their `top`. Anything else fixed to the top of the page needs the same: `top-[var(--admin-bar-height,0px)]`.
+
 The cookies addon has classes on each element you can use to style
 
 For Alt Akismet, remember to add `ALT_AKISMET_API_KEY` to your .env
