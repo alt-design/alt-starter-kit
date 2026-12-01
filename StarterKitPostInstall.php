@@ -37,6 +37,19 @@ class StarterKitPostInstall
         'alt-design/alt-tabs' => ['Alt Tabs', [
             'Nothing to set up. Add a Tab field to a blueprint or set to start a tab.',
         ]],
+        'alt-design/alt-admin-bar' => ['Alt Admin Bar', [
+            'Nothing to set up. It is already in the layout and shows on pages to signed-in super users only.',
+        ]],
+        'alt-design/alt-google-2fa' => ['Alt Google 2FA', [
+            'It installs switched off. Choose who needs it under Alt Tools > Privacy & security > Alt Google 2FA in the control panel.',
+            'If users are stored in the database rather than files, run: php artisan vendor:publish --tag=alt-google-2fa-migrations && php artisan migrate',
+            'If someone is locked out, turn it off in content/alt-google-2fa/settings.yaml.',
+        ]],
+        'alt-design/alt-password-protect' => ['Alt Password Protect', [
+            'Set the default password under Alt Tools > Privacy & security > Alt Password Protect in the control panel.',
+            'Protect a page from the Alt Password Protect tab when editing it.',
+            'Before removing the addon, run php artisan alt-password-protect:prepare-uninstall, or protected pages will return a 403.',
+        ]],
     ];
 
     /**
