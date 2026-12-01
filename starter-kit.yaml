@@ -41,3 +41,15 @@ modules:
     prompt: 'Install Alt Tabs, for tabs inside Replicator, Bard, Grid and Group fields?'
     dependencies:
       alt-design/alt-tabs: ^1.0
+  admin_bar:
+    prompt: 'Install Alt Admin Bar, a toolbar on the front end for signed-in super users?'
+    dependencies:
+      alt-design/alt-admin-bar: ^2.0
+  google_2fa:
+    prompt: 'Install Alt Google 2FA, for two-factor sign in to the control panel?'
+    dependencies:
+      alt-design/alt-google-2fa: ^1.2
+  password_protect:
+    prompt: 'Install Alt Password Protect, for putting a password on individual pages?'
+    dependencies:
+      alt-design/alt-password-protect: ^1.5

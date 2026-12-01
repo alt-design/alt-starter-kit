@@ -1,4 +1,4 @@
-<nav class="alt_header fixed top-0 left-0 w-screen bg-black text-white z-50">
+<nav class="alt_header fixed top-[var(--admin-bar-height,0px)] left-0 w-screen bg-black text-white z-50">
     <div class="container mx-auto px-6 py-7 flex justify-between items-center">
         <a href="/" aria-label="Back to Homepage">
             <img src="/images/alt_logo.svg" alt="{{ config:app:name }}" class="w-[100px]">
@@ -31,7 +31,7 @@
     </div>
 </nav>
 
-<div class="mobile-menu fixed top-0 right-0 left-0 bg-black text-white z-40 transition-all duration-500" x-bind:class="navOpen ? 'bottom-0 preventScroll' : 'bottom-[100%]'" x-cloak>
+<div class="mobile-menu fixed top-[var(--admin-bar-height,0px)] right-0 left-0 bg-black text-white z-40 transition-all duration-500" x-bind:class="navOpen ? 'bottom-0 preventScroll' : 'bottom-[100%]'" x-cloak>
     <div class="overflow-y-scroll w-screen h-full max-h-screen">
         <div class="spacer"></div>
         <ul class="links space-y-7 px-6 pb-10">

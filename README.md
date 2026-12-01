@@ -223,7 +223,7 @@ There is a basic 404 page with a link back to home.
 ## Alt Addons
 These are always installed: Alt Akismet, Alt Cookies, Alt Inbound, Alt Redirect, Alt SEO and Alt Sitemap.
 
-The installer then asks about four optional ones, so a site only gets what it needs:
+The installer then asks about seven optional ones, so a site only gets what it needs:
 
 | Addon | What it does | Setup |
 | --- | --- | --- |
@@ -231,12 +231,19 @@ The installer then asks about four optional ones, so a site only gets what it ne
 | [Alt Google Maps](https://github.com/alt-design/Alt-google-maps-addon) | A location fieldtype with map tags | `GOOGLE_MAPS_PROVIDER=osm` in .env, or `google` with a `GOOGLE_MAPS_API_KEY` |
 | [Alt Live Editor](https://github.com/alt-design/Alt-Live-Editor-Addon) | Edit content by clicking it in Live Preview | Wrap page builder rows in `{{ alt_live_editor:row }}` |
 | [Alt Tabs](https://github.com/alt-design/Alt-Tabs-Addon) | Tabs inside Replicator, Bard, Grid and Group fields | None |
+| [Alt Admin Bar](https://github.com/alt-design/Alt-Admin-Bar-Addon) | A front end toolbar for signed-in super users, with edit and cache links | None, it is already in the layout |
+| [Alt Google 2FA](https://github.com/alt-design/Alt-Google-2fa-Addon) | Two-factor sign in, by role | Installs switched off: choose who needs it under Alt Tools > Privacy & security |
+| [Alt Password Protect](https://github.com/alt-design/Alt-Password-Protect-Addon) | A password on individual pages | Set the default password under Alt Tools > Privacy & security. Run `php artisan alt-password-protect:prepare-uninstall` before removing it |
 
 When the install finishes, it prints the setup steps for the addons that were installed. To add an optional addon later, `composer require` it.
 
 The addons with a control panel page are grouped under **Alt Tools** in the nav.
 
 `{{ alt_seo:meta }}` and `{{ AltCookies:Toast }}` are included in the layout.
+
+So is `{{ alt_admin_bar }}`, which renders nothing when the addon is not installed. It sits inside `{{ nocache }}` so a cached page never carries the bar to visitors, and inside `{{ if page:collection }}` because the bar expects an entry and errors on pages that are not one, such as the 404 page.
+
+The bar is fixed to the top of the window, so `js/parts/admin-bar.js` sets `--admin-bar-height` to its height and the fixed header and mobile menu use it as their `top`. Anything else fixed to the top of the page needs the same: `top-[var(--admin-bar-height,0px)]`.
 
 The cookies addon has classes on each element you can use to style
 

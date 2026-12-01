@@ -12,5 +12,6 @@
         {{ template_content }}
         {{ partial src="_parts/footer"}}
         {{ AltCookies:Toast }}
+        {{ nocache }}{{ if page:collection }}{{ alt_admin_bar }}{{ /if }}{{ /nocache }}
     </body>
 </html>
